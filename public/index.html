@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Icon MVP — Product Content Generator</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>📦 Product Content Generator <span class="badge">MVP</span></h1>
+      <p class="sub">Upload product photos, describe what you want, get a finished ad, unboxing video, or logo.</p>
+    </header>
+
+    <form id="jobForm">
+      <label class="field">
+        <span>Brand / product name</span>
+        <input type="text" name="brandName" placeholder="e.g. Aurora Skincare" />
+      </label>
+
+      <label class="field">
+        <span>Product photos</span>
+        <input type="file" name="photos" accept="image/*" multiple required />
+        <small id="photoCount">No files selected</small>
+      </label>
+
+      <label class="field">
+        <span>What do you want?</span>
+        <textarea name="prompt" rows="2" placeholder="e.g. Make a 15 second unboxing video for Instagram Reels" required></textarea>
+      </label>
+
+      <button type="submit" id="submitBtn">Generate</button>
+    </form>
+
+    <section id="status" class="status hidden">
+      <h2>Job status</h2>
+      <div class="steps" id="steps"></div>
+      <pre id="statusJson"></pre>
+    </section>
+
+    <section id="result" class="result hidden">
+      <h2>Result</h2>
+      <div id="resultMedia"></div>
+      <a id="downloadLink" download>Download</a>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
